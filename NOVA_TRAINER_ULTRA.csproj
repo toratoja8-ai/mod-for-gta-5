@@ -6,10 +6,12 @@
     <AssemblyName>NOVA_TRAINER_ULTRA</AssemblyName>
     <RootNamespace>NOVA</RootNamespace>
     <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\Release\net48\</OutputPath>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <DebugType>portable</DebugType>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="ScriptHookVDotNet3">
       <HintPath>lib\ScriptHookVDotNet3.dll</HintPath>
       <Private>false</Private>
