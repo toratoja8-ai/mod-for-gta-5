@@ -26,10 +26,12 @@ jobs:
         run: |
           $dll = "bin/Release/net48/NOVA_TRAINER_ULTRA.dll"
           if (!(Test-Path $dll)) { throw "Build output missing: $dll" }
+          Get-Item $dll | Format-List Name,Length,FullName
       - name: Package build
         uses: actions/upload-artifact@v4
         with:
           name: NOVA-TRAINER-ULTRA-${{ github.sha }}
+          if-no-files-found: error
           path: |
             bin/Release/net48/NOVA_TRAINER_ULTRA.dll
             README_PL.txt
