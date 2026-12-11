@@ -1,26 +1,21 @@
 NOVA TRAINER ULTRA 1.1 — GTA V LEGACY
 NOVA CYBER | F7 | STORY MODE ONLY
 
-WYMAGANIA:
-- GTA V Legacy PC
-- Script Hook V
-- ScriptHookVDotNet 3
-- Visual Studio 2022 Build Tools z .NET Framework 4.8 Targeting Pack (lokalna kompilacja)
+AUTOMATYCZNA KOMPILACJA:
+1. Otwórz repozytorium na GitHub i przejdź do Actions.
+2. Wybierz workflow "Build NOVA TRAINER ULTRA".
+3. Po zakończeniu Success pobierz artefakt NOVA-TRAINER-ULTRA.
+4. Rozpakuj artefakt i skopiuj NOVA_TRAINER_ULTRA.dll do GTA V Legacy\scripts\.
+5. Upewnij się, że ScriptHookVDotNet 3 jest poprawnie zainstalowany w katalogu gry.
+6. Uruchom Story Mode i naciśnij F7.
 
 LOKALNA KOMPILACJA:
-1. Rozpakuj całe repozytorium do katalogu wewnątrz folderu GTA V Legacy.
-2. Sprawdź, czy lib\ScriptHookVDotNet3.dll istnieje.
-3. Uruchom BUILD_AND_INSTALL.bat.
-4. Skrypt wykrywa MSBuild, kompiluje x64 Release i kopiuje DLL do GTA V\scripts\.
-5. Uruchom Story Mode i naciśnij F7.
-
-AUTOMATYCZNA KOMPILACJA:
-GitHub Actions uruchamia się po push do main lub ręcznie przez Actions.
-Artefakt NOVA-TRAINER-ULTRA zawiera skompilowany DLL. Pobierz ZIP artefaktu
-z zakończonego pomyślnie workflow i skopiuj DLL do GTA V\scripts\.
+- Wymagany Visual Studio Build Tools z MSBuild oraz .NET Framework 4.8 Targeting Pack.
+- Sprawdź, czy lib\ScriptHookVDotNet3.dll istnieje.
+- Uruchom BUILD_AND_INSTALL.bat z folderu repozytorium.
+- Po kompilacji skrypt poda lokalizację DLL. Skopiuj ją do GTA V Legacy\scripts\.
 
 UWAGA:
-Repozytorium przechowuje ScriptHookVDotNet3.dll jako referencję do kompilacji.
-Plik jest ustawiony jako Private=false, więc nie jest kopiowany do outputu.
-Do uruchomienia moda potrzebujesz zgodnej instalacji ScriptHookVDotNet 3 w
-głównym folderze gry. Nie używaj trainera w GTA Online.
+Biblioteka w lib jest referencją kompilacyjną (Copy Local=false); nie zastępuje
+instalacji ScriptHookVDotNet 3 w katalogu gry. Używaj wyłącznie w Story Mode,
+nie w GTA Online.
