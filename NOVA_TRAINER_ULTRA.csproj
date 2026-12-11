@@ -6,7 +6,8 @@
     <AssemblyName>NOVA_TRAINER_ULTRA</AssemblyName>
     <RootNamespace>NOVA</RootNamespace>
     <PlatformTarget>x64</PlatformTarget>
-    <OutputPath>bin\Release\net48\</OutputPath>
+    <OutputPath>bin\Release\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <DebugType>portable</DebugType>
   </PropertyGroup>
