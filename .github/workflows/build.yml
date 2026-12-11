@@ -1,0 +1,35 @@
+name: Build NOVA TRAINER ULTRA
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v2
+      - name: Restore
+        run: nuget restore NOVA_TRAINER_ULTRA.csproj
+      - name: Build x64 Release
+        run: msbuild NOVA_TRAINER_ULTRA.csproj /m /t:Rebuild /p:Configuration=Release /p:Platform=x64
+      - name: Verify output
+        shell: pwsh
+        run: |
+          $dll = "bin/Release/net48/NOVA_TRAINER_ULTRA.dll"
+          if (!(Test-Path $dll)) { throw "Build output missing: $dll" }
+      - name: Package build
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-TRAINER-ULTRA-${{ github.sha }}
+          path: |
+            bin/Release/net48/NOVA_TRAINER_ULTRA.dll
+            README_PL.txt
